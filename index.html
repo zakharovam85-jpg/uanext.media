@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📰 Головна | Новини України</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo" onclick="location.href='index.html'">
+            📰 Новини України <span>LIVE</span>
+        </div>
+        <div class="date-time" id="currentDateTime"></div>
+    </div>
+</div>
+
+<div class="tabs">
+    <div class="tabs-container">
+        <a href="index.html" class="tab-btn active">🏠 Головна</a>
+        <a href="politics.html" class="tab-btn">🏛️ Політика</a>
+        <a href="economics.html" class="tab-btn">📈 Економіка</a>
+        <a href="technology.html" class="tab-btn">💻 Технології</a>
+        <a href="sport.html" class="tab-btn">⚽ Спорт</a>
+        <a href="culture.html" class="tab-btn">🎭 Культура</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <!-- Головна новина (велика) -->
+    <div class="featured-news" id="featuredNews"></div>
+    
+    <!-- Тренди -->
+    <div class="trending-section">
+        <div class="section-title">
+            🔥 Тренди тижня <span style="font-size: 14px; color:#999;">Найпопулярніші новини</span>
+        </div>
+        <div class="trending-list" id="trendingList"></div>
+    </div>
+
+    <!-- Останні новини -->
+    <div class="section-title">
+        📰 Останні новини
+    </div>
+    <div class="news-grid" id="latestNews"></div>
+
+    <!-- Підписка -->
+    <div class="subscribe">
+        <h3>📧 Будьте в курсі новин</h3>
+        <p>Підпишіться на щоденну розсилку головних новин України та світу</p>
+        <div class="subscribe-form">
+            <input type="email" id="subEmail" placeholder="Ваш email">
+            <button onclick="subscribeNews()">Підписатися</button>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2024 Новини України | Всі права захищено</p>
+    <p style="margin-top: 10px; font-size: 13px;">Актуальні новини 24/7 | Перевірена інформація</p>
+</div>
+
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</div>
+
+<!-- Модальне вікно -->
+<div id="newsModal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Спеціальний код для головної сторінки
+    const currentPage = 'home';
+</script>
+</body>
+</html>
